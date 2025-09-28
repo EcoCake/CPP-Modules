@@ -53,7 +53,7 @@ void PhoneBook::addContact()
 {
 	std::string firstName, lastName, nickname, phone, secret;
 
-	std::cout << "--- Adding New Contact ---" << std::endl;
+	std::cout<<"--- Adding New Contact ---"<<std::endl;
 	firstName = getNonEmptyInput("Enter first name: ");
 	if (firstName.empty())
 		return;
@@ -70,7 +70,7 @@ void PhoneBook::addContact()
 			return;
 		if (_isNumeric(phone))
 			break;
-		std::cout << "Invalid input. Phone number must contain only digits." << std::endl;
+		std::cout<<"Invalid input. Phone number must contain only digits."<<std::endl;
 	}
 	secret = getNonEmptyInput("Enter darkest secret: ");
 	if (secret.empty())
@@ -83,7 +83,7 @@ void PhoneBook::addContact()
 	this->_oldIdx = (this->_oldIdx + 1) % 8;
 	if (this->_currSize < 8)
 		this->_currSize++;
-	std::cout << "Contact added!" << std::endl;
+	std::cout<<"Contact added!"<<std::endl;
 }
 
 std::string PhoneBook::_truncate(std::string str) const
