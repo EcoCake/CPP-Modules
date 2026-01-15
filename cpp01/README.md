@@ -43,3 +43,19 @@ humanB may not always have a weapon so we can use a pointer here since pointers 
 
 ex04
 -----------
+here we cant use .replace so we will have to write our own algo to find the words and replace them.
+i use ifstream for gettting input file stream and read it into a string. im iterating from the start to end.
+essentially we will erase the old word and insert the one we need and write it to result
+
+ex05
+-----------
+okay so we are forced to use pointers to member funcs. definitely amazing syntax didnt want to make me jump for sure for sure.
+ill just write it here
+void (Harl::*ptr)(void)
+which is pretty much me slapping my keyboard.
+translated into human language we have a pointer to a function inside of the class Harl that returns void and takes (void) as arguement. do i love it? no. absolutely not. will i remember how to write this without googling? also no.
+this nonsense esentially replacing my prescious if else logic.
+so we have a declaration void (classname::*ptrname)(args)
+then assignment ptrname = &classname::functionname
+and then exec (this->*ptrname)(args)
+we need this->*ptrname cuz the member func cant run in coid, it needs an instance of the object to run on(this case its mr Harl). "this" provides the instance here. 
