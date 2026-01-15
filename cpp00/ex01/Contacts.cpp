@@ -1,7 +1,11 @@
 #include "Contacts.hpp"
 
-Contact::Contact(){}
-Contact::~Contact(){}
+Contact::Contact()
+{
+}
+Contact::~Contact()
+{
+}
 
 std::string Contact::getFirstName() const
 {
@@ -19,7 +23,7 @@ std::string Contact::getSecret() const
 {
 	return (this->_darkestSecret);
 }
-std::string Contact::getPhoneNumber() const 
+std::string Contact::getPhoneNumber() const
 {
 	return (this->_phoneNumber);
 }
