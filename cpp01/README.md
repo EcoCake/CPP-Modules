@@ -59,3 +59,7 @@ so we have a declaration void (classname::*ptrname)(args)
 then assignment ptrname = &classname::functionname
 and then exec (this->*ptrname)(args)
 we need this->*ptrname cuz the member func cant run in coid, it needs an instance of the object to run on(this case its mr Harl). "this" provides the instance here. 
+
+ex05
+-----------
+we have to use the switch statements here with a fallthrough. this means we are not going to use break between them so wecan move onto the next case. in 98 it only works on ints so we will have to assignt the input string to an index, then we can switch.
