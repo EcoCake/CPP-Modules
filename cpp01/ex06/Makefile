@@ -1,4 +1,4 @@
-NAME		= harl
+NAME		= harlfilter
 
 SRC			= main.cpp Harl.cpp
 
