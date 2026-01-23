@@ -25,6 +25,6 @@ int main()
 		robot.attack("spam_target");
 	}
 
-	std::cout << "\n--- DESTRUCTION ---" << std::endl;
+	std::cout << "--- DESTRUCTION ---" << std::endl;
 	return 0;
 }
