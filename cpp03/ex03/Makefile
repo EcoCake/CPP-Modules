@@ -4,7 +4,7 @@ SRC			= main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp DiamondTrap.cpp
 
 CXX			= @c++
 
-CXXFLAGS	= -Wall -Werror -Wextra -std=c++98
+CXXFLAGS	= -std=c++98 -Wall -Werror -Wextra -Wshadow #-Wshadow
 
 RM			= @rm -f
 
