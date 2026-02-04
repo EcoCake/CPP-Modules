@@ -24,7 +24,7 @@ int main()
 
 	for (int i = 0; i < N_ANIMALS / 2; i++)	 // fill half dog hald cats
 		animals[i] = new Dog();
-	for (int i = 0; i < N_ANIMALS / 2; i++)
+	for (int i = N_ANIMALS / 2; i < N_ANIMALS; i++)
 		animals[i] = new Cat();
 
 	std::cout << "Sound check, expected: Woof then Meow" << std::endl;
