@@ -14,7 +14,7 @@ public:
 	Dog& operator=(const Dog& other);
 	virtual ~Dog();
 
-	// override the func
+	// we must implement here otherwise dog would be also abstract
 	virtual void makeSound() const;
 
 	//helper to demonstrate deepcopy

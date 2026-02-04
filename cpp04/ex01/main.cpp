@@ -18,22 +18,31 @@ void printHeader(std::string title)
 
 int main()
 {
-	printHeader("ARRAY OF ANIMALS TEST");
+	//error cant instantiate abstract class
+	//Animal test;
+	//Animal* ptr = new Animal();
 
-	const Animal* animals[N_ANIMALS];  // create array ptrs
+	printHeader("ARRAY TEST");
 
-	for (int i = 0; i < N_ANIMALS / 2; i++)	 // fill half dog hald cats
+	// This is allowed, you can have ptrs to abstract classes
+	const Animal* animals[N_ANIMALS];
+
+	for (int i = 0; i < N_ANIMALS / 2; i++)
 		animals[i] = new Dog();
+
 	for (int i = N_ANIMALS / 2; i < N_ANIMALS; i++)
 		animals[i] = new Cat();
 
-	std::cout << "Sound check, expected: Woof then Meow" << std::endl;
+	printHeader("SOUND TEST");
 	animals[0]->makeSound();
 	animals[N_ANIMALS - 1]->makeSound();
 
-	std::cout << "Deleting everything, check with valgrind" << std::endl;
+
+	printHeader("DELETEING");
 	for (int i = 0; i < N_ANIMALS; i++)
+	{
 		delete animals[i];
+	}
 
 	printHeader("DEEP COPY TEST");
 	Dog basic;
@@ -43,15 +52,15 @@ int main()
 		std::cout << "Original idea: " << basic.getIdea(0) << std::endl;
 		std::cout << "Copy idea: " << tmp.getIdea(0) << std::endl;
 
-		//modifying the copy
+		// modifying the copy
 		tmp.setIdea(0, "I dont like cats");
-		std::cout << "After modifying: "<<std::endl;
+		std::cout << "After modifying: " << std::endl;
 		std::cout << "Copy idea: " << tmp.getIdea(0) << std::endl;
 		std::cout << "Original idea: " << basic.getIdea(0) << std::endl;
 	}
-	//if deep copy works then original will still say i wanna bark
-	//tmp is destroyed after the block/
-	//if shallow copy, basic would crash when accessed later or destroyed
+	// if deep copy works then original will still say i wanna bark
+	// tmp is destroyed after the block/
+	// if shallow copy, basic would crash when accessed later or destroyed
 
 	return 0;
 }

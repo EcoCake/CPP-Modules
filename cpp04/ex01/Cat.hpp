@@ -14,7 +14,7 @@ public:
 	Cat& operator=(const Cat& other);
 	virtual ~Cat();
 
-	// override the func
+	// we must implement here otherwise cat would be also abstract
 	virtual void makeSound() const;
 
 	// helper to demonstrate deepcopy
