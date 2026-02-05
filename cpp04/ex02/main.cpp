@@ -18,6 +18,10 @@ void printHeader(std::string title)
 
 int main()
 {
+	//error cant instantiate abstract class
+	//Animal test;
+	//Animal* ptr = new Animal();
+
 	printHeader("ARRAY OF ANIMALS TEST");
 
 	const Animal* animals[N_ANIMALS];  // create array ptrs

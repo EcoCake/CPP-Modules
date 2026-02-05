@@ -23,10 +23,10 @@ Animal::~Animal()
 	std::cout << "Animal destroyed" << std::endl;
 }
 
-void Animal::makeSound() const
-{
-	std::cout << "*Genereic animal noises*" << std::endl;
-}
+// void Animal::makeSound() const
+// {
+// 	std::cout << "*Genereic animal noises*" << std::endl;
+// }
 
 std::string Animal::getType() const
 {

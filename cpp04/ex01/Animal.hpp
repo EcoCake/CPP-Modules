@@ -16,8 +16,7 @@ public:
 	// virtual destructor
 	virtual ~Animal();
 	//virtual method allows children to override
-	//pure virtual func, this makes the class abstract.
-	virtual void makeSound() const = 0;
+	virtual void makeSound() const;
 
 	std::string getType() const;
 };

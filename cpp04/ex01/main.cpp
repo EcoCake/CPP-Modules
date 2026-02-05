@@ -18,10 +18,6 @@ void printHeader(std::string title)
 
 int main()
 {
-	//error cant instantiate abstract class
-	//Animal test;
-	//Animal* ptr = new Animal();
-
 	printHeader("ARRAY TEST");
 
 	// This is allowed, you can have ptrs to abstract classes

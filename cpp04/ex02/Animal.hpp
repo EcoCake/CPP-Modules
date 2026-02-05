@@ -16,7 +16,7 @@ public:
 	// virtual destructor
 	virtual ~Animal();
 	//virtual method allows children to override
-	virtual void makeSound() const;
+	virtual void makeSound() const = 0;
 
 	std::string getType() const;
 };

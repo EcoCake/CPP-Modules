@@ -73,3 +73,6 @@ we have to increment by the smallest representable.
 -since the raw value is just an int the smallest change is simple +1 to the raw bits.
 
 i also wanted to handle the division by 0 so i have a check for that 
+
+on the usage of static, i do it to change the function from a method which works on an object to a class function which works by itself.
+if i would not use static the function would get a hidden pointer (this) to the obj it was called on. with static we dont need it, the func doesnt know about any specific instance of Fixed it only gets the args a and b that we pass onto it.
