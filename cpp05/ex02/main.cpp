@@ -1,5 +1,10 @@
-#include "AForm.hpp"
+#include <cstdlib>
+#include <ctime>
+
 #include "Bureaucrat.hpp"
+#include "PresidentialPardonForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "ShrubberyCreationForm.hpp"
 
 void printHeader(std::string title)
 {
@@ -9,13 +14,6 @@ void printHeader(std::string title)
 	std::cout << "=================================================="
 			  << std::endl;
 }
-#include <cstdlib>
-#include <ctime>
-
-#include "Bureaucrat.hpp"
-#include "PresidentialPardonForm.hpp"
-#include "RobotomyRequestForm.hpp"
-#include "ShrubberyCreationForm.hpp"
 
 int main()
 {

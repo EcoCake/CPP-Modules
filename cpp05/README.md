@@ -87,7 +87,7 @@ file I/O (<fstream>)
 
 	always check if the file opened successfully (if (!outfile.is_open())), and always close it when we are done (outfile.close()).
 
-4. Randomness in C++98 (<cstdlib> and <ctime>)
+randomness in cpp98 (<cstdlib> and <ctime>)
 
 the RobotomyRequestForm requires a 50% chance of success
 
@@ -96,3 +96,41 @@ the RobotomyRequestForm requires a 50% chance of success
 	(srand): computers arent truly random. if we dont seed the rng rand() will produce the exact same seqence of nums every time we run it
 
 	the fix: we call srand(time(NULL)); once at the very beginning of the main.cpp. this uses the current time (which is always changing) as the starting point for the math, to make sure it is indeed random
+
+
+ex03
+-------------
+
+the goal is to implement a factory class (the Intern) that creates objects (AForm derivatives) based on a string input.
+
+switchcase doesnt work on strings
+
+	cpp switch statements only work on integral types (like int, char, or enum)
+
+	since std::string is an object the compiler cannot evaluate it in a switch case. this is why do something else here
+
+pointers to member functions
+
+
+	the concept: just like we can have a pointer to a variable or an object, we can have a pointer to a function. in classes we can have an array of pointers to the classs own member functions
+
+	the syntax for this looks cooked but maybe its just me lol
+	AForm* (Intern::*funcs[3])(const std::string& target) const;
+
+		AForm*: the return type of the functions
+
+		(Intern::*funcs[3]): declares an array of 3 pointers to member functions belonging to the Intern class
+
+		(const std::string& target): the params the functions take
+
+		const: makes sure that the methods dont modify the Intern object
+
+	the exec: we call the function using the this pointer: (this->*funcs[i])(target);
+
+the simpolified factory design pattern
+
+	the Intern is the so called factory
+
+	we ask the factory for a product by name ("robotomy request")
+
+	the factory handles the work of finding the right blueprint using the new and handing us back a ready to use base pointer (AForm*)
