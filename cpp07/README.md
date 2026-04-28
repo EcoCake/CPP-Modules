@@ -24,3 +24,22 @@ T deduces the arrays constness and Func deduces the func pointers signature. ama
 
 ex02
 -------------
+here we are building a generic data structure from scratch using templates.
+we got also a hint in the subj:
+new int() vs new int
+it states we shall try to compile with int * a = new int(); then display *a
+	if we write new int[n] we allocate memory but we dont clean it up and will be filled w garb values.
+	if we write new inmt[n]() with the () we force to value init the array. for basic types like ints and floats it forces them to be 0. for class objs like std::string it calls the default constructor which fullfills the requirement to create an array of n elements inited by default.
+
+regarding to the deep copies:
+since the class contains a dynamically allocated ptr _elements, a shallow copy would cause 2 array objs to point to the same block of memory. to solve this problem, my copy constructor and assignment operator allocates a new new T[_size]() and manually copy all the elements 1 by 1 with a for loop.
+
+operator [] overloading const vs non const
+
+	T& operator[](unsigned int index): this returns a reference. it allows us to write to the array (myArray[0] = 42;)
+
+	const T& operator[](unsigned int index) const: this returns a const reference. if a function takes your array as a const (void printArray(const Array<int>& arr)), the compiler will only allow us to call const methods. without this second overload we wouldnt be able to read the array elements inside that function
+
+leaks in assignment
+
+in the operator= we haft do delete[] _elements; before allocating the new array. if we assign Array A = Array B, Array A already had memory allocated for its old elements. if we just overwrite the ptr we lose the address of the old memory, creating leak
