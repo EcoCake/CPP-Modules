@@ -1,5 +1,6 @@
 #include "RPN.hpp"
 
+#include <climits>
 #include <cstdlib>
 #include <iostream>
 #include <sstream>
@@ -56,12 +57,14 @@ int RPN::calculate(const std::string& expression) const
 			int val1 = stack.top();
 			stack.pop();
 
+			//we do the math in a long so int * int cant overflow, then check if it still fits an int
+			long result = 0;
 			if (token == "+")
-				stack.push(val1 + val2);
+				result = static_cast<long>(val1) + val2;
 			else if (token == "-")
-				stack.push(val1 - val2);
+				result = static_cast<long>(val1) - val2;
 			else if (token == "*")
-				stack.push(val1 * val2);
+				result = static_cast<long>(val1) * val2;
 			else if (token == "/")
 			{
 				if (val2 == 0)
@@ -69,8 +72,13 @@ int RPN::calculate(const std::string& expression) const
 					throw std::runtime_error(
 						"Error");
 				}
-				stack.push(val1 / val2);
+				result = static_cast<long>(val1) / val2;
 			}
+
+			//too big for an int -> error instead of a garbage number
+			if (result > INT_MAX || result < INT_MIN)
+				throw std::runtime_error("Error");
+			stack.push(static_cast<int>(result));
 		}
 		// any other char error
 		else

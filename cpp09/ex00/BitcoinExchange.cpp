@@ -72,8 +72,16 @@ bool BitcoinExchange::isValidValue(const std::string& valStr, double& val) const
 	char* endptr;
 	val = std::strtod(valStr.c_str(), &endptr);
 
-	// check if conversion failed
-	if (*endptr != '\0' && *endptr != 'f')
+	// nothing was read at all ("" or "f")
+	if (endptr == valStr.c_str())
+		return false;
+
+	// skip a float f at the very end ("1.5f")
+	if (*endptr == 'f')
+		endptr++;
+
+	// check if conversion failed (leftover chars like "1.2.3" or "1fabc")
+	if (*endptr != '\0')
 		return false;
 
 	return true;
