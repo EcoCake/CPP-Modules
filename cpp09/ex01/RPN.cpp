@@ -3,6 +3,7 @@
 #include <climits>
 #include <cstdlib>
 #include <iostream>
+#include <list>
 #include <sstream>
 #include <stack>
 #include <stdexcept>
@@ -29,7 +30,8 @@ RPN::~RPN()
 
 int RPN::calculate(const std::string& expression) const
 {
-	std::stack<int> stack;
+	//stack defaults to a deque underneath, ex02 needs deque so use a list here
+	std::stack<int, std::list<int> > stack;
 	std::istringstream iss(expression);
 	std::string token;
 

@@ -70,7 +70,7 @@ i followed this guide: https://dev.to/emuminov/human-explanation-and-step-by-ste
 the guide calls them main and pend, i renamed them to sortedLine and waiting bc thats what they are
 
 containers: map is in ex00, stack in ex01 so here its std::vector and std::deque
-(yes std::stack uses a deque inside, but the container i used in ex01 is the stack so deque is still free)
+(std::stack uses a deque inside by default, so ex01 declares it as std::stack<int, std::list<int> > to run on a list and keep deque free)
 the sort is written twice (sortVector and sortDeque) because the subject says to avoid a generic function. inside sortDeque sortedLine and waiting are deques too
 
 why vector AND deque

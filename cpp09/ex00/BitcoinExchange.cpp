@@ -125,7 +125,7 @@ void BitcoinExchange::processInput(const std::string& filename) const
 	std::string line;
 	std::getline(file, line);
 
-	if (trim(line) != "date | value")
+	if (line != "date | value")
 	{
 		//if its not the header we need to process it, rewind
 		file.seekg(0);
@@ -143,9 +143,17 @@ void BitcoinExchange::processInput(const std::string& filename) const
 			continue;
 		}
 
-		std::string date = trim(line.substr(0, delimPos));
-		std::string valStr = trim(line.substr(delimPos + 3));
+		std::string date = line.substr(0, delimPos);
+		std::string valStr = line.substr(delimPos + 3);
 		double val = 0.0;
+
+		//format is strictly "date | value", any extra whitespace is bad input
+		if (date.find_first_of(" \t\r") != std::string::npos
+			|| valStr.find_first_of(" \t\r") != std::string::npos)
+		{
+			std::cerr << "Error: bad input => " << line << std::endl;
+			continue;
+		}
 
 		if (!isValidDate(date))
 		{
@@ -180,7 +188,7 @@ void BitcoinExchange::processInput(const std::string& filename) const
 		--it;
 
 		double result = val * it->second;
-		std::cout << date << " => " << val << " = " << result << std::endl;
+		std::cout << date << " => " << valStr << " = " << result << std::endl;
 	}
 	file.close();
 }

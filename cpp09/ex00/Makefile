@@ -1,4 +1,4 @@
-NAME		= bitcoin
+NAME		= btc
 
 SRC			= main.cpp BitcoinExchange.cpp
 
